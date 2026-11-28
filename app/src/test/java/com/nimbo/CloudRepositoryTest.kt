@@ -55,6 +55,26 @@ class CloudRepositoryTest {
         assertEquals(2, store.rows.size)
     }
 
+    // Más de 20 páginas: antes se cortaba a 2000 y una subida grande
+    // escondía todas las carpetas anteriores.
+    @Test fun loadsWholeHistoryPastTwentyPages() = runTest {
+        td.on<TdApi.GetMe> { TdApi.User().apply { id = 7 } }
+        td.on<TdApi.CreatePrivateChat> { TdApi.Chat().apply { id = 70 } }
+        val ids = (2500L downTo 1L).toList()
+        td.on<TdApi.GetChatHistory> { f ->
+            val start = if (f.fromMessageId == 0L) 0 else ids.indexOf(f.fromMessageId) + 1
+            val page = ids.drop(start).take(f.limit).map { id ->
+                docMessage(id, "f$id.pdf", if (id == 1L) "#nimbo/vieja" else "#nimbo/nueva")
+            }
+            TdApi.Messages(page.size, page.toTypedArray())
+        }
+        val r = repo()
+        td.auth.value = TgAuthState.READY
+        advanceUntilIdle()
+        assertEquals(2500, r.files.value.size)
+        assertEquals(1, r.inDir("vieja").size)
+    }
+
     // A2: cerrar sesión no deja nada de la cuenta anterior.
     @Test fun logoutClearsSession() = runTest {
         td.savedMessages(docMessage(1, "a.pdf"))

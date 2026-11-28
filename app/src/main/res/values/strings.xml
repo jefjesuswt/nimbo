@@ -294,4 +294,11 @@
     <string name="storage_clear_title">Clear storage?</string>
     <string name="storage_clear_confirm">Removes the copies of your files on this phone (%1$s). They stay in Telegram and download again when you open them. Your session and files in Download/Nimbo are not touched.</string>
     <string name="storage_freed">Freed %1$s</string>
+    <string name="filter_active">Filter on</string>
+    <string name="show_all">Show all</string>
+    <string name="hidden_by_filter_body">The type filter is hiding them.</string>
+    <plurals name="hidden_by_filter">
+        <item quantity="one">%d file hidden by the filter</item>
+        <item quantity="other">%d files hidden by the filter</item>
+    </plurals>
 </resources>

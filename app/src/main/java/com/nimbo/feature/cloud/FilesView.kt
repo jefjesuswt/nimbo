@@ -32,6 +32,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderZip
@@ -102,7 +103,8 @@ fun FilesView(
     // Fotos: galería densa sin pie.
     compact: Boolean = false,
     // Hueco abajo para que los FABs (solo en Files) no tapen el último ítem.
-    fabSpace: Boolean = false
+    fabSpace: Boolean = false,
+    onClearFilter: () -> Unit = {}
 ) {
     val cs = MaterialTheme.colorScheme
     val subs = listing.subs
@@ -123,7 +125,13 @@ fun FilesView(
     if (subs.isEmpty() && files.isEmpty()) {
         Column(Modifier.fillMaxWidth()) {
             SubHeader(syncing, dir, onDir, showCrumb)
-            if (searching) EmptyState(
+            if (listing.hiddenByFilter > 0) EmptyState(
+                icon = Icons.Filled.FilterList,
+                title = pluralStringResource(R.plurals.hidden_by_filter, listing.hiddenByFilter, listing.hiddenByFilter),
+                body = stringResource(R.string.hidden_by_filter_body),
+                actionLabel = stringResource(R.string.show_all),
+                onAction = onClearFilter
+            ) else if (searching) EmptyState(
                 icon = Icons.Filled.Search,
                 title = stringResource(R.string.no_results),
                 body = stringResource(R.string.no_match, query)

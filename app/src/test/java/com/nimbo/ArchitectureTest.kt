@@ -54,6 +54,16 @@ class ArchitectureTest {
     )
     private val byName = SortKey(SortBy.NAME, true)
 
+    // Carpeta solo con vídeos y filtro Audio: no "vacía" en silencio.
+    @Test fun filterReportsHiddenFiles() {
+        val vids = listOf(f(1, "a.mov", "rj", TgKind.VIDEO), f(2, "b.mov", "rj", TgKind.VIDEO), f(3, "c.mp3", "rj", TgKind.AUDIO))
+        val audio = buildListing(CloudTab.FILES, vids, emptySet(), Browse(dir = "rj", filter = KindFilter.AUDIO, sort = byName))
+        assertEquals(listOf(3L), audio.files.map { it.messageId })
+        assertEquals(2, audio.hiddenByFilter)
+        val all = buildListing(CloudTab.FILES, vids, emptySet(), Browse(dir = "rj", sort = byName))
+        assertEquals(0, all.hiddenByFilter)
+    }
+
     @Test fun filesListingFoldersThenFiles() {
         val l = buildListing(CloudTab.FILES, tree, setOf("empty"), Browse(sort = byName))
         assertEquals(listOf("empty", "music", "pics"), l.subs)

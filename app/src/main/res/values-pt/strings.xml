@@ -301,4 +301,12 @@
     <string name="storage_clear_title">Limpar armazenamento?</string>
     <string name="storage_clear_confirm">Apaga as cópias dos seus arquivos neste telefone (%1$s). Eles continuam no Telegram e são baixados de novo ao abrir. Sua sessão e o que está em Download/Nimbo não são afetados.</string>
     <string name="storage_freed">Liberado %1$s</string>
+    <string name="filter_active">Filtro ativo</string>
+    <string name="show_all">Mostrar tudo</string>
+    <string name="hidden_by_filter_body">O filtro de tipo está a ocultá-los.</string>
+    <plurals name="hidden_by_filter">
+        <item quantity="one">%d arquivo oculto pelo filtro</item>
+        <item quantity="many">%d arquivos ocultos pelo filtro</item>
+        <item quantity="other">%d arquivos ocultos pelo filtro</item>
+    </plurals>
 </resources>
