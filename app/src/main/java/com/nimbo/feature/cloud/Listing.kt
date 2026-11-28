@@ -42,6 +42,8 @@ data class Listing(
     // Lista plana (Música/Fotos): sin carpetas ni migas.
     val flat: Boolean = false,
     val albumName: String = "",
+    // Archivos de esta carpeta que el filtro de tipo esconde.
+    val hiddenByFilter: Int = 0,
     // De qué pantalla es (ver scrollKeyOf): la posición se guarda por clave.
     val scrollKey: String = "d:"
 ) {
@@ -98,7 +100,8 @@ fun buildListing(
         else -> subNames.map { if (b.dir.isEmpty()) it else "${b.dir}/$it" }
     }
     val filter = if (tab == CloudTab.FILES) b.filter else KindFilter.ALL
-    val files = sortTg(filterTgFiles(if (searching) searchIn(index.files, terms) else flat ?: own, filter), b.sort)
+    val unfiltered = if (searching) searchIn(index.files, terms) else flat ?: own
+    val files = sortTg(filterTgFiles(unfiltered, filter), b.sort)
     return Listing(
         subs = subs,
         files = files,
@@ -106,6 +109,7 @@ fun buildListing(
         showCrumb = flat == null && (b.dir.isNotEmpty() || subs.isNotEmpty()),
         flat = flat != null,
         albumName = albumName,
+        hiddenByFilter = unfiltered.size - files.size,
         scrollKey = scrollKeyOf(b)
     )
 }

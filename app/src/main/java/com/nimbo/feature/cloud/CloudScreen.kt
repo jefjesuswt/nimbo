@@ -33,6 +33,8 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -294,7 +296,18 @@ private fun CloudContent(
                         stringResource(if (grid) R.string.list_view else R.string.grid_view)
                     )
                 }
-                IconButton(onClick = { filterSheet = true }) { Icon(Icons.Filled.FilterList, stringResource(R.string.filter_sort)) }
+                IconButton(onClick = { filterSheet = true }) {
+                    // Filtro activo: punto en el icono (sin esto, una carpeta
+                    // "vacía" por el filtro parecía un bug).
+                    val filtered = tab == CloudTab.FILES && browse.filter != KindFilter.ALL
+                    BadgedBox(badge = { if (filtered) Badge() }) {
+                        Icon(
+                            Icons.Filled.FilterList,
+                            stringResource(if (filtered) R.string.filter_active else R.string.filter_sort),
+                            tint = if (filtered) cs.primary else LocalContentColor.current
+                        )
+                    }
+                }
                 Box {
                     IconButton(onClick = { overflow = true }) { Icon(Icons.Filled.MoreVert, stringResource(R.string.more_options)) }
                     DropdownMenu(expanded = overflow, onDismissRequest = { overflow = false }) {
@@ -364,7 +377,8 @@ private fun CloudContent(
                     onToggle = vm::toggle,
                     scroll = vm.scroll,
                     compact = tab == CloudTab.PHOTOS,
-                    fabSpace = tab == CloudTab.FILES
+                    fabSpace = tab == CloudTab.FILES,
+                    onClearFilter = { vm.setFilter(KindFilter.ALL) }
                 )
             }
         }

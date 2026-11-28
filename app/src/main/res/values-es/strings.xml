@@ -301,4 +301,12 @@
     <string name="storage_clear_title">¿Vaciar almacenamiento?</string>
     <string name="storage_clear_confirm">Borra las copias de tus archivos en este teléfono (%1$s). Siguen en Telegram y se vuelven a bajar al abrirlos. No toca tu sesión ni lo que está en Download/Nimbo.</string>
     <string name="storage_freed">Liberado %1$s</string>
+    <string name="filter_active">Filtro activo</string>
+    <string name="show_all">Mostrar todo</string>
+    <string name="hidden_by_filter_body">El filtro de tipo los está ocultando.</string>
+    <plurals name="hidden_by_filter">
+        <item quantity="one">%d archivo oculto por el filtro</item>
+        <item quantity="many">%d archivos ocultos por el filtro</item>
+        <item quantity="other">%d archivos ocultos por el filtro</item>
+    </plurals>
 </resources>

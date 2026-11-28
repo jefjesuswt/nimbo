@@ -284,4 +284,10 @@
     <string name="storage_clear_title">ストレージを消去しますか？</string>
     <string name="storage_clear_confirm">この端末にあるファイルのコピー (%1$s) を削除します。ファイルは Telegram に残り、開くと再ダウンロードされます。セッションと Download/Nimbo の内容はそのままです。</string>
     <string name="storage_freed">%1$s を解放しました</string>
+    <string name="filter_active">フィルター適用中</string>
+    <string name="show_all">すべて表示</string>
+    <string name="hidden_by_filter_body">種類フィルターで非表示になっています。</string>
+    <plurals name="hidden_by_filter">
+        <item quantity="other">%d 個のファイルがフィルターで非表示</item>
+    </plurals>
 </resources>

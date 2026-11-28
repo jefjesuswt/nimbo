@@ -8,6 +8,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 - Kitto can queue uploads in the background: after extracting an archive, a Kitto automation sends the files and the cloud folder (nested folders work) and Nimbo uploads them without opening.
+- Files: the filter button shows a dot while a type filter is on, and a folder emptied by the filter says how many files it hides, with a button to show them all.
 
 ### Fixed
 - The upload notification no longer stops while other batches are still waiting their turn.
