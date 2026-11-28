@@ -189,7 +189,7 @@ class CloudRepository @Inject constructor(
         scope.launch(io) { runCatching { index.setCover(messageId, hash) } }
     }
 
-    // ponytail: opera sobre memoria (tope 20×100 del listado).
+    // Opera sobre memoria (todo el listado).
     fun inDir(dir: String): List<TgFile> {
         val all = _files.value
         if (dir.isEmpty()) return all.filter { it.folder.isEmpty() }
@@ -225,10 +225,9 @@ class CloudRepository @Inject constructor(
             val seen = mutableSetOf<Long>()
             var keyMsg: Pair<Long, KeyText>? = null
             var from = 0L
-            var pages = 0
-            // Hasta página vacía (tope 20×100; scroll infinito si duele).
-            while (pages < 20) {
-                pages++
+            // Hasta página vacía, sin tope: con un tope de páginas, una subida
+            // grande tapaba todo lo anterior (como el escritorio, tg.rs list).
+            while (true) {
                 val page = client.call<TdApi.Messages>(TdApi.GetChatHistory(chat, from, 0, 100, false))
                     .orNull()?.messages ?: emptyArray()
                 if (page.isEmpty()) break

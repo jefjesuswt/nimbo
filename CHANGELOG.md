@@ -11,6 +11,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - The upload notification no longer stops while other batches are still waiting their turn.
+- Files lists the whole cloud again: it stopped reading after about 2000 items, so a big upload hid every older folder.
 
 ## [1.5.1] - 2026-11-22
 
